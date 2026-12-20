@@ -25,7 +25,7 @@
   a{color:inherit}
   .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
   /* ---------- HERO ---------- */
-  .hero{position:relative;min-height:100svh;background:#0f0e0c;color:#f6f2ea;overflow:hidden;display:flex;flex-direction:column}
+  .hero{position:relative;aspect-ratio:3/2;background:#0f0e0c;color:#f6f2ea;overflow:hidden;display:flex;flex-direction:column}
   .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
   .slide.on{opacity:1}
   .slide img{width:100%;height:100%;object-fit:contain}
@@ -56,6 +56,33 @@
   .dots button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(246,242,234,.45);background:rgba(15,14,12,.3);color:#f6f2ea;cursor:pointer;font-size:15px}
   .dots .pip{width:26px;height:3px;border-radius:99px;background:rgba(246,242,234,.35);border:0;padding:0;min-height:0}
   .dots .pip.on{background:var(--brass2);width:44px}
+  /* ---------- HERO STAGE BANDS / PHONE FIT ---------- */
+  @media(max-width:1100px){.hero{aspect-ratio:4/3}}
+  @media(max-width:640px){
+    body{overflow-x:clip}
+    .hero{aspect-ratio:3/2;min-height:0}
+    .nav{position:absolute;top:0;left:0;right:0;padding:8px 12px}
+    .brand{font-size:12.5px;gap:7px}
+    .brand i{width:23px;height:23px;font-size:12px}
+    .nav .cta{padding:5px 10px;font-size:11.5px}
+    .hero-c{padding:34px 12px 38px}
+    .hero-c .since{font-size:9px;letter-spacing:.12em}
+    .wordmark{font-size:clamp(26px,7vw,44px);margin:4px 0 0}
+    .wordmark span{font-size:.32em;letter-spacing:.14em;margin-top:2px}
+    .hero-c p{font-size:clamp(10.5px,2.9vw,14px);line-height:1.28;margin-top:5px}
+    .hero-btns{flex-direction:column;align-items:stretch;width:100%;max-width:340px;margin-top:7px;gap:5px}
+    .hero-btns .btn{justify-content:center;width:100%;min-height:32px;padding:6px 16px;font-size:13px}
+    .hero-ui{padding:0 12px 5px}
+    .dots button{width:30px;height:32px;font-size:13px}
+    .stat{padding:20px 16px}
+    .stat b{font-size:27px}
+    .c-info .row{flex-wrap:wrap}
+  }
+  @media(max-width:400px){
+    .hero-c{padding:30px 10px 34px}
+    .hero-btns{gap:4px}
+    .hero-btns .btn{min-height:30px;font-size:12.5px}
+  }
   /* ---------- MARQUEE ---------- */
   .marquee{border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--paper)}
   .marquee div{display:flex;gap:0;white-space:nowrap;font-family:"Archivo",sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--muted);animation:mq 30s linear infinite;width:max-content}
