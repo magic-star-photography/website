@@ -318,8 +318,10 @@
         <p class="hp-field" aria-hidden="true">
           <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
         </p>
-        <input name="name" required placeholder="Your name" autocomplete="name">
-        <input name="property" required placeholder="Property address">
+        <input name="name" required placeholder="Full name" autocomplete="name">
+        <input name="email" type="email" required placeholder="Email address" autocomplete="email">
+        <input name="phone" type="tel" required placeholder="Phone number" autocomplete="tel">
+        <input name="property" required placeholder="Complete property address (street, city, ZIP)" autocomplete="street-address">
         <select name="service" aria-label="What do you need">
           <option>HDR listing photography (standard shoot)</option><option>HDR listing photography + twilight add-on</option><option>HDR listing photography + floor plan add-on</option><option>HDR listing photography + both add-ons (twilight &amp; floor plan)</option><option>Not sure yet — advise me</option>
         </select>
