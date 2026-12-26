@@ -168,6 +168,10 @@
   form textarea{min-height:96px;resize:vertical}
   form ::placeholder{color:rgba(246,242,234,.45)}
   .form-note{font-size:13px;color:rgba(246,242,234,.55);line-height:1.55;margin:0}
+  form fieldset{border:1px solid rgba(246,242,234,.22);border-radius:12px;padding:14px 15px;margin:0;display:grid;gap:10px}
+  form legend{font-size:13.5px;font-weight:700;color:#f6f2ea;padding:0 6px}
+  form fieldset label{display:flex;gap:9px;align-items:center;font-size:15px;color:#f6f2ea;cursor:pointer}
+  form fieldset input[type="checkbox"]{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--brass)}
   #done{display:none;background:rgba(185,146,92,.16);border:1px solid rgba(211,177,131,.5);border-radius:12px;padding:16px;font-size:14.5px;line-height:1.6}
   #formError{display:none;background:rgba(185,60,50,.14);border:1px solid rgba(230,120,110,.55);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.6;color:#f6f2ea}
   .hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
@@ -197,7 +201,7 @@
   <div class="hero-c">
     <div class="since">Lake Wales, Florida · Photographing since 2010</div>
     <h1 class="wordmark">MagicStar<span>Real Estate Photography</span></h1>
-    <p>Listings sell on the first photo. Based in Lake Wales, we shoot homes across Central Florida and beyond the way buyers scroll — bright, wide, and honest — so your listing stops the thumb and books the showing.</p>
+    <p>Great photos sell houses! We are based in Lake Wales. Most of our work is across Central Florida, but we will travel pretty much anywhere to photograph your property. All work is done in house and fully guaranteed. Quick turnaround time, usually within 24 hours of the shoot.</p>
     <div class="hero-btns">
       <a class="btn btn-solid" href="#book">Book a shoot</a>
       <a class="btn btn-ghost" href="#work">See the work ↓</a>
@@ -276,12 +280,21 @@
   </div>
 </section>
 
-<section id="about">
+<section id="property-managers">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 class="big">For property<br>managers<em>.</em></h2>
+      </div>
+      <p class="lead rv" style="max-width:760px">We shoot all types of rental communities, including the amenities: fitness centers, clubhouses, media centers, pool areas, etc.</p>
+    </div>
+  </section>
+  <section id="about">
   <div class="wrap">
     <div class="about">
       <div class="rv">
         <h2 class="big">Behind the<br>camera<em>.</em></h2>
-        <p class="lead" style="margin-top:22px">We've been photographing since 2010. MagicStar Real Estate Photography is based in Lake Wales — shooting for agents and sellers across Central Florida and beyond.</p>
+        <p class="lead" style="margin-top:22px">We've been professionally photographing since 2010. MagicStar Real Estate Photography is based in Lake Wales, Florida. We work with realtors, property managers and home sellers, mostly in Central Florida. We have also travelled as far as South Carolina, Georgia, Alabama, Ohio and Tennessee.</p>
+          <p class="lead" style="margin-top:12px">Travel fees are reasonable, based on distance.</p>
         <p class="lead">Fifteen years behind a camera shows up in the details: straight verticals, true color, windows that aren't blown out, and rooms that look the way they feel when you walk in.</p>
       </div>
       <div class="stats rv">
@@ -303,8 +316,9 @@
   <div class="c-grid">
     <div>
       <h2 class="big">Book a<br>shoot<em>.</em></h2>
-      <p class="lead" style="margin-top:20px">Selling in Central Florida or beyond? Send the address and your listing date, and we will confirm availability and the right package for the home.</p>
+      <p class="lead" style="margin-top:20px">Selling or renting out a home in Central Florida? Please scroll to our &ldquo;Book a Shoot&rdquo; section. Send us the complete address and your preferred listing date. We will confirm our availability and help you pick the right package. We will confirm the shoot with you and go over your shot list. You will get fully edited photos, perfect for listing your property, usually within 24 Hours of the shoot.</p>
       <p class="lead" style="margin-top:12px;font-size:15px">Travel beyond the local area is charged.</p>
+          <p class="lead" style="margin-top:12px;font-size:15px">Payment is due at the time of the shoot. Zelle is preferred. Cash or check is fine too.</p>
       <div class="c-info" style="margin-top:28px">
         <div class="row"><span>Photographer</span><b>Dave Levin</b></div>
         <div class="row"><span>Based in</span><b>Lake Wales, Florida</b></div>
@@ -325,11 +339,20 @@
         <select name="service" aria-label="What do you need">
           <option>HDR listing photography (standard shoot)</option><option>HDR listing photography + twilight add-on</option><option>HDR listing photography + floor plan add-on</option><option>HDR listing photography + both add-ons (twilight &amp; floor plan)</option><option>Not sure yet — advise me</option>
         </select>
+          <fieldset class="amenities">
+            <legend>Rental communities — amenities package</legend>
+            <label><input type="checkbox" name="amenities-package" value="Photo Package"> Photo Package</label>
+            <input name="amenities-count" inputmode="numeric" placeholder="Amenities - Number of Amenities to shoot">
+            <label><input type="checkbox" name="amenities-package" value="Floor Plans"> Floor Plans</label>
+            <label><input type="checkbox" name="amenities-package" value="Twilight Shoots (Includes 6-8 Shots)"> Twilight Shoots (Includes 6-8 Shots)</label>
+            <label><input type="checkbox" name="amenities-package" value="Something else?"> Something else?</label>
+          </fieldset>
         <input name="date" placeholder="Target listing date (optional)">
         <textarea name="notes" placeholder="Anything we should know — size, features, access, timing…"></textarea>
         <button class="btn btn-solid" type="submit" style="justify-content:center">Request this shoot →</button>
         <div id="formError" role="alert"></div>
         <div id="done" role="status"></div>
+        <p class="form-note">Pricing based on size of property, add–ons, travel over 35 Miles. We can photograph a small home in beautiful HDR for as little as $149.00 (Includes at least 20 - 25 shots.)</p>
       </form>
     </div>
   </div>
