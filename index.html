@@ -202,6 +202,7 @@
     <div class="since">Lake Wales, Florida · Photographing since 2010</div>
     <h1 class="wordmark">MagicStar<span>Real Estate Photography</span></h1>
     <p>Great photos sell houses! We are based in Lake Wales. Most of our work is across Central Florida, but we will travel pretty much anywhere to photograph your property. All work is done in house and fully guaranteed. Quick turnaround time, usually within 24 hours of the shoot.</p>
+    <p style="margin-top:14px">Selling or renting out a home in Central Florida? Please <a href="#book">scroll to our &ldquo;Book a Shoot&rdquo; section</a>.</p>
     <div class="hero-btns">
       <a class="btn btn-solid" href="#book">Book a shoot</a>
       <a class="btn btn-ghost" href="#work">See the work ↓</a>
@@ -316,7 +317,7 @@
   <div class="c-grid">
     <div>
       <h2 class="big">Book a<br>shoot<em>.</em></h2>
-      <p class="lead" style="margin-top:20px">Selling or renting out a home in Central Florida? Please scroll to our &ldquo;Book a Shoot&rdquo; section. Send us the complete address and your preferred listing date. We will confirm our availability and help you pick the right package. We will confirm the shoot with you and go over your shot list. You will get fully edited photos, perfect for listing your property, usually within 24 Hours of the shoot.</p>
+      <p class="lead" style="margin-top:20px">Selling or renting out a home in Central Florida? Send us the complete address and your preferred listing date. We will confirm our availability and help you pick the right package. We will confirm the shoot with you and go over your shot list. You will get fully edited photos, perfect for listing your property, usually within 24 Hours of the shoot.</p>
       <p class="lead" style="margin-top:12px;font-size:15px">Travel beyond the local area is charged.</p>
           <p class="lead" style="margin-top:12px;font-size:15px">Payment is due at the time of the shoot. Zelle is preferred. Cash or check is fine too.</p>
       <div class="c-info" style="margin-top:28px">
@@ -345,7 +346,8 @@
             <input name="amenities-count" inputmode="numeric" placeholder="Amenities - Number of Amenities to shoot">
             <label><input type="checkbox" name="amenities-package" value="Floor Plans"> Floor Plans</label>
             <label><input type="checkbox" name="amenities-package" value="Twilight Shoots (Includes 6-8 Shots)"> Twilight Shoots (Includes 6-8 Shots)</label>
-            <label><input type="checkbox" name="amenities-package" value="Something else?"> Something else?</label>
+            <label><input type="checkbox" id="amenitiesOther" name="amenities-package" value="Something else?"> Something else?</label>
+            <input name="amenities-other" id="amenitiesOtherText" placeholder="Tell us what you have in mind" style="display:none">
           </fieldset>
         <input name="date" placeholder="Target listing date (optional)">
         <textarea name="notes" placeholder="Anything we should know — size, features, access, timing…"></textarea>
@@ -446,6 +448,16 @@
       err.scrollIntoView({behavior:"smooth", block:"nearest"});
     });
   });
+
+  // Amenities "Something else?" — reveal a text box when it is checked
+  var otherBox = document.getElementById("amenitiesOther");
+  var otherText = document.getElementById("amenitiesOtherText");
+  if (otherBox && otherText) {
+    otherBox.addEventListener("change", function(){
+      otherText.style.display = otherBox.checked ? "" : "none";
+      if (otherBox.checked) { otherText.focus(); }
+    });
+  }
 
   // Lightbox — hero photos first, then the Recent Work rail, in page order
   var lbItems = [];
